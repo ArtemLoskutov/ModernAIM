@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DistilGPT2 Assistant</title>
+</head>
+
+<body>
+    <h1>DistilGPT2 Text Generator</h1>
+    <textarea id="prompt" rows="5" cols="60" placeholder="Введите текст..."></textarea>
+    <br>
+
+    <label>Количество токенов:</label>
+    <input id="tokens" type="number" value="100" min="1" max="200">
+    <br>
+
+    <label>Temperature:</label>
+    <input id="temperature" type="number" value="0.8" min="0.01" max="2" step="0.1">
+    <br>
+
+    <button onclick="generate()">Сгенерировать</button>
+
+    <h3>Результат:</h3>
+    <pre id="result">Здесь появится ответ модели</pre>
+</body>
+</html>
+<script>
+    async function generate() {
+        const result = document.getElementById("result");
+
+        result.textContent = "Генерация...";
+
+        const data = {
+            prompt: document.getElementById("prompt").value,
+            max_new_tokens: Number(document.getElementById("tokens").value),
+            temperature: Number(document.getElementById("temperature").value)
+        };
+
+        try {
+            const response = await fetch("/generate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const answer = await response.json();
+
+            if (!response.ok) {
+                throw new Error(JSON.stringify(answer.detail));
+            }
+
+            result.textContent =
+                answer.prompt +
+                answer.generated_text +
+                "\n\nВремя генерации: " +
+                answer.inference_time_ms + " мс";
+
+        } catch (error) {
+            result.textContent = "Ошибка: " + error.message;
+        }
+    }
+</script>
