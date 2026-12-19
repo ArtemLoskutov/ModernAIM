@@ -9,16 +9,16 @@ https://drive.google.com/file/d/172JEyaFZYa5bTi3m8-W5k5zM2zBdXNIS/view?usp=shari
 
 После скачивания архив необходимо распаковать в корне 4 лабораторной, с подтверждением замены пустой папки model.
 
-## Запуск локально
+## Запуск локально (из корня)
 
 Установить зависимости:
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
+pip install -r ./app/requirements.txt
 ```
 
-Запустить сервер (из корня):
+Запустить сервер:
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
